@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ប្រព័ន្ធគ្រប់គ្រងការចុះឈ្មោះសិស្ស ងាយស្រួលប្រើប្រាស់ក្នុងការកត់ត្រា និងរក្សាទុកទិន្នន័យ។">
+    <meta name="author" content="Your Name">
+    <title>កម្មវិធីកត់ត្រាសិស្សចុះឈ្មោះចូលរៀន</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Battambang', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #f3e8ff 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+        .title-font {
+            font-family: 'Moul', cursive;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.1);
+        }
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-image: linear-gradient(90deg, #2563eb, #7c3aed);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="p-4 md:p-8 antialiased text-gray-800">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="text-center mb-10 mt-4 relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/60 backdrop-blur-md border border-white/80 text-blue-800 text-xs font-bold mb-5 shadow-sm tracking-widest uppercase">
+                <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                ជំនាន់ទី ២.០ (UI ថ្មី)
+            </div>
+            <h1 class="text-2xl md:text-3xl title-font mb-4 text-gradient drop-shadow-sm">ប្រព័ន្ធគ្រប់គ្រងការចុះឈ្មោះសិស្ស</h1>
+            <p class="text-gray-600 text-lg md:text-xl font-medium">ងាយស្រួលកត់ត្រា និងរក្សាទុកទិន្នន័យសិស្សប្រកបដោយសុវត្ថិភាព</p>
+        </header>
+
+        <div class="grid grid-cols-1 xl:grid-cols-3 gap-8 relative z-10">
+            
+            <div class="glass-panel p-6 md:p-8 rounded-3xl h-fit relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+                <h2 id="formTitle" class="text-2xl font-bold text-gray-800 mb-6 flex items-center gap-3 border-b border-gray-200/50 pb-4">
+                    <span class="bg-blue-100 text-blue-600 p-2 rounded-lg">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                    </span>
+                    បញ្ចូលព័ត៌មានសិស្សថ្មី
+                </h2>
+                
+                <form id="studentForm" class="space-y-5">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-1.5">ឈ្មោះសិស្សពេញ <span class="text-red-500">*</span></label>
+                        <input type="text" id="studentName" required class="w-full px-4 py-2.5 bg-white/70 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all shadow-inner outline-none" placeholder="ឧ. សុខ សាន្ត">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">ភេទ</label>
+                            <select id="gender" class="w-full px-4 py-2.5 bg-white/70 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all shadow-inner outline-none">
+                                <option value="ប្រុស">ប្រុស</option>
+                                <option value="ស្រី">ស្រី</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-1.5">ថ្ងៃខែចុះឈ្មោះ <span class="text-red-500">*</span></label>
+                            <input type="date" id="enrollDate" required class="w-full px-4 py-2.5 bg-white/70 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 focus:bg-white transition-all shadow-inner outline-none text-gray-700">
+                        </div>
+                    </div>
+
+                    <div class="bg-white/50 p-5 rounded-2xl border border-white shadow-sm relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-50/50 to-indigo-50/50 pointer-events-none"></div>
+                        <div class="relative z-10">
+                            <label class="block text-sm font-bold text-gray-800 mb-3">ថ្នាក់រៀន / វគ្គ និងតម្លៃ <span class="text-red-500">*</span></label>
+                            <div class="flex flex-col gap-3 mb-5" id="subjectContainer">
+                                <div class="flex items-center justify-between bg-white/80 p-3 rounded-xl border border-gray-200 hover:border-indigo-400 hover:shadow-md transition-all">
+                                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                        <input type="checkbox" name="subject" value="គណិតវិទ្យា" class="subject-checkbox w-5 h-5 text-indigo-600 rounded-md focus:ring-indigo-500 border-gray-300 cursor-pointer">
+                                        <span class="text-gray-700 font-semibold">គណិតវិទ្យា</span>
+                                    </label>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-indigo-400 font-bold">$</span>
+                                        <input type="number" step="any" class="subject-price w-24 px-3 py-1.5 bg-gray-50/50 border border-gray-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium" placeholder="តម្លៃ" disabled>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between bg-white/80 p-3 rounded-xl border border-gray-200 hover:border-indigo-400 hover:shadow-md transition-all">
+                                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                        <input type="checkbox" name="subject" value="គីមីវិទ្យា" class="subject-checkbox w-5 h-5 text-indigo-600 rounded-md focus:ring-indigo-500 border-gray-300 cursor-pointer">
+                                        <span class="text-gray-700 font-semibold">គីមីវិទ្យា</span>
+                                    </label>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-indigo-400 font-bold">$</span>
+                                        <input type="number" step="any" class="subject-price w-24 px-3 py-1.5 bg-gray-50/50 border border-gray-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium" placeholder="តម្លៃ" disabled>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between bg-white/80 p-3 rounded-xl border border-gray-200 hover:border-indigo-400 hover:shadow-md transition-all">
+                                    <label class="flex items-center gap-3 cursor-pointer flex-1">
+                                        <input type="checkbox" name="subject" value="ជីវៈវិទ្យា" class="subject-checkbox w-5 h-5 text-indigo-600 rounded-md focus:ring-indigo-500 border-gray-300 cursor-pointer">
+                                        <span class="text-gray-700 font-semibold">ជីវៈវិទ្យា</span>
+                                    </label>
+                                    <div class="flex items-center gap-1.5">
+                                        <span class="text-indigo-400 font-bold">$</span>
+                                        <input type="number" step="any" class="subject-price w-24 px-3 py-1.5 bg-gray-50/50 border border-gray-200 rounded-lg focus:outline-none focus:border-indigo-500 focus:bg-white disabled:opacity-50 disabled:cursor-not-allowed transition-all font-medium" placeholder="តម្លៃ" disabled>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="pt-2">
+                                <label class="block text-sm font-bold text-gray-800 mb-2">តម្លៃបង់សរុបរួម ($) <span class="text-red-500">*</span></label>
+                                <input type="number" step="any" id="price" required class="w-full px-4 py-3 bg-gradient-to-r from-indigo-50 to-blue-50 border border-indigo-100 rounded-xl focus:outline-none font-bold text-indigo-700 text-lg shadow-inner pointer-events-none" placeholder="0.00" readonly>
+                                <p class="text-xs text-indigo-400/80 mt-2 flex items-center gap-1">
+                                    <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
+                                    ទឹកប្រាក់បូកបញ្ចូលគ្នាដោយស្វ័យប្រវត្តិ
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-3 pt-2">
+                        <button type="submit" id="submitBtn" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-300 shadow-[0_8px_20px_rgb(79,70,229,0.3)] hover:shadow-[0_10px_25px_rgb(79,70,229,0.4)] transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                            កត់ត្រាចូលប្រព័ន្ធ
+                        </button>
+                        <button type="button" id="cancelBtn" onclick="cancelEdit()" class="hidden bg-gradient-to-r from-gray-500 to-slate-600 hover:from-gray-600 hover:to-slate-700 text-white font-bold py-3.5 px-4 rounded-xl transition-all duration-300 shadow-lg transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                            បោះបង់
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="glass-panel p-6 md:p-8 rounded-3xl lg:col-span-2 relative overflow-hidden flex flex-col h-full">
+                <div class="flex flex-col xl:flex-row justify-between items-start xl:items-center mb-6 border-b border-gray-200/50 pb-5 gap-4">
+                    <h2 class="text-2xl font-bold text-gray-800 flex items-center gap-3">
+                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        </span>
+                        បញ្ជីសិស្សបានចុះឈ្មោះ
+                    </h2>
+                    <div class="flex gap-2.5 flex-wrap items-center">
+                        <div class="bg-gradient-to-r from-emerald-400 to-teal-500 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md shadow-emerald-500/20 flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            ចំណូលសរុប៖ $<span id="totalRevenue" class="text-base">0</span>
+                        </div>
+                        <div class="bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm font-bold px-4 py-2 rounded-xl shadow-md shadow-blue-500/20 flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                            សរុប៖ <span id="totalStudents" class="text-base">0</span> នាក់
+                        </div>
+                        <button onclick="requestDeleteAllData()" class="bg-white hover:bg-red-50 text-red-500 border border-red-100 hover:border-red-300 text-sm font-bold px-3 py-2 rounded-xl shadow-sm transition-all flex items-center gap-1.5 ml-1" title="លុបទិន្នន័យទាំងអស់">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="tablesContainer" class="space-y-6">
+            </div>
+        
+        <div id="emptyState" class="text-center py-10 text-gray-500">
+            <svg class="mx-auto h-12 w-12 text-gray-400 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+            </svg>
+            <p>មិនទាន់មានទិន្នន័យសិស្សចុះឈ្មោះនៅឡើយទេ។</p>
+        </div>
+    </div>
+    <footer class="text-center mt-12 mb-6 text-gray-500 text-sm relative z-10">
+        <p>រៀបចំដោយ៖ <span class="font-bold text-indigo-600 text-base" id="authorName">[ឈ្មោះរបស់អ្នក / Your Name]</span> &copy; 2026</p>
+        <p class="mt-1 text-xs opacity-70">Hosted on GitHub Pages</p>
+    </footer>
+
+</div>
+
+<div id="customModal" class="fixed inset-0 z-50 hidden bg-indigo-900/40 backdrop-blur-sm flex items-center justify-center p-4 transition-opacity duration-300">
+        <div class="bg-white/95 rounded-3xl shadow-2xl max-w-sm w-full p-8 text-center transform transition-all duration-300 scale-95 opacity-0 border border-white" id="modalContent">
+            <div class="mx-auto flex items-center justify-center h-14 w-14 rounded-full bg-indigo-100 mb-5">
+                <svg class="h-8 w-8 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-gray-900 mb-3">សារដំណឹង</h3>
+            <p id="modalMessage" class="text-base text-gray-600 mb-8 leading-relaxed"></p>
+            <div class="flex justify-center gap-4" id="modalButtons">
+                <!-- Buttons will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // អថេរសម្រាប់កំណត់ថាតើកំពុងស្ថិតក្នុងទម្រង់កែសម្រួលឬអត់
+        let editingIndex = -1;
+
+        // កំណត់ថ្ងៃខែបច្ចុប្បន្នជា Default
+        document.getElementById('enrollDate').valueAsDate = new Date();
+
+        // ជំហានទី៣៖ ការរក្សាទុកទិន្នន័យ (ទាញចេញពី Local Storage ប្រសិនបើមាន)
+        let students = JSON.parse(localStorage.getItem('registeredStudents')) || [];
+
+        const form = document.getElementById('studentForm');
+        const tablesContainer = document.getElementById('tablesContainer');
+        const emptyState = document.getElementById('emptyState');
+        const totalStudentsEl = document.getElementById('totalStudents');
+        const totalRevenueEl = document.getElementById('totalRevenue');
+        
+        // Element សម្រាប់ប្តូរទម្រង់កែសម្រួល
+        const submitBtn = document.getElementById('submitBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const formTitle = document.getElementById('formTitle');
+
+        // ការគណនាតម្លៃសរុបដោយស្វ័យប្រវត្តិ
+        function calculateTotal() {
+            let total = 0;
+            document.querySelectorAll('.subject-checkbox').forEach(cb => {
+                if (cb.checked) {
+                    const priceInput = cb.closest('.bg-white').querySelector('.subject-price');
+                    total += parseFloat(priceInput.value) || 0;
+                }
+            });
+            document.getElementById('price').value = total > 0 ? total : '';
+        }
+
+        // បើក/បិទ ប្រអប់តម្លៃតាមមុខវិជ្ជា
+        document.querySelectorAll('.subject-checkbox').forEach(cb => {
+            cb.addEventListener('change', function() {
+                const priceInput = this.closest('.bg-white').querySelector('.subject-price');
+                priceInput.disabled = !this.checked;
+                if (!this.checked) {
+                    priceInput.value = ''; // លុបតម្លៃចោលពេលដោះធីក
+                } else {
+                    priceInput.focus(); // ដាក់ cursor ឲ្យវាយតម្លៃភ្លាមៗពេលធីក
+                }
+                calculateTotal();
+            });
+        });
+
+        // គណនាសរុបរាល់ពេលវាយបញ្ចូលតម្លៃមុខវិជ្ជានីមួយៗ
+        document.querySelectorAll('.subject-price').forEach(input => {
+            input.addEventListener('input', calculateTotal);
+        });
+
+        // អនុវត្តមុខងារបង្ហាញទិន្នន័យចូលតារាង (ជំហានទី៤៖ Output)
+        function renderTable() {
+            tablesContainer.innerHTML = '';
+            
+            if (students.length === 0) {
+                emptyState.style.display = 'block';
+                totalStudentsEl.innerText = '0';
+                totalRevenueEl.innerText = '0';
+                return;
+            }
+
+            emptyState.style.display = 'none';
+            totalStudentsEl.innerText = students.length;
+
+            // ប្រមូលផ្តុំទិន្នន័យសិស្សទៅតាមមុខវិជ្ជា (Grouping by Subject)
+            const groupedStudents = {};
+            let grandTotal = 0;
+
+            students.forEach((student, index) => {
+                // បូកប្រាក់ចំណូលសរុបទាំងអស់
+                if(student.price) {
+                    grandTotal += parseFloat(student.price) || 0;
+                }
+
+                // បែងចែកសិស្សចូលទៅតាមមុខវិជ្ជានីមួយៗដែលគាត់បានរើស
+                if (student.subjects && student.subjects.length > 0) {
+                    student.subjects.forEach(subj => {
+                        if (!groupedStudents[subj.name]) {
+                            groupedStudents[subj.name] = { list: [], totalAmount: 0 };
+                        }
+                        groupedStudents[subj.name].list.push({ ...student, originalIndex: index, displayPrice: subj.price });
+                        groupedStudents[subj.name].totalAmount += subj.price;
+                    });
+                } else if (student.grade) {
+                    // សម្រាប់ទិន្នន័យចាស់ដែលអត់ទាន់មាន subjects array
+                    const fallbackSubjects = ['គណិតវិទ្យា', 'គីមីវិទ្យា', 'ជីវៈវិទ្យា'];
+                    let isFallback = false;
+                    fallbackSubjects.forEach(subj => {
+                        if (student.grade.includes(subj)) {
+                            isFallback = true;
+                            if (!groupedStudents[subj]) groupedStudents[subj] = { list: [], totalAmount: 0 };
+                            groupedStudents[subj].list.push({ ...student, originalIndex: index, displayPrice: null });
+                        }
+                    });
+                    
+                    if(!isFallback) {
+                        if (!groupedStudents[student.grade]) groupedStudents[student.grade] = { list: [], totalAmount: 0 };
+                        groupedStudents[student.grade].list.push({ ...student, originalIndex: index, displayPrice: student.price });
+                        groupedStudents[student.grade].totalAmount += parseFloat(student.price) || 0;
+                    }
+                }
+            });
+
+            totalRevenueEl.innerText = grandTotal.toFixed(2);
+
+            // បង្កើតតារាងសម្រាប់មុខវិជ្ជានីមួយៗ
+            for (const subject in groupedStudents) {
+                const groupData = groupedStudents[subject];
+                const group = groupData.list;
+                const classTotal = groupData.totalAmount;
+                
+                const groupDiv = document.createElement('div');
+                groupDiv.className = 'bg-white/70 backdrop-blur-sm border border-white/80 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 mb-6';
+                
+                // ចំណងជើងថ្នាក់ (Header នៃក្រុមនីមួយៗ)
+                const groupHeader = document.createElement('div');
+                groupHeader.className = 'bg-gradient-to-r from-blue-50/80 to-indigo-50/80 px-5 py-4 border-b border-gray-100 flex flex-wrap justify-between items-center gap-3';
+                groupHeader.innerHTML = `
+                    <h3 class="font-bold text-indigo-900 flex items-center gap-2.5 text-lg">
+                        <span class="p-1.5 bg-white rounded-lg shadow-sm text-indigo-500">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </span>
+                        ថ្នាក់ / វគ្គ៖ ${subject}
+                    </h3>
+                    <div class="flex gap-2">
+                        <span class="bg-white text-emerald-600 border border-emerald-100 text-sm font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1">សរុប៖ $${classTotal.toFixed(2)}</span>
+                        <span class="bg-indigo-600 text-white text-sm font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-1 min-w-[40px] justify-center">${group.length} នាក់</span>
+                    </div>
+                `;
+                groupDiv.appendChild(groupHeader);
+
+                // តារាងសម្រាប់ថ្នាក់នោះ
+                const tableWrapper = document.createElement('div');
+                tableWrapper.className = 'overflow-x-auto';
+                
+                let tableHTML = `
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50/50 text-gray-500 uppercase text-xs tracking-wider font-semibold">
+                                <th class="px-4 py-3 border-b border-gray-100 w-12 text-center">ល.រ</th>
+                                <th class="px-4 py-3 border-b border-gray-100">ឈ្មោះសិស្ស</th>
+                                <th class="px-4 py-3 border-b border-gray-100">ភេទ</th>
+                                <th class="px-4 py-3 border-b border-gray-100">តម្លៃ</th>
+                                <th class="px-4 py-3 border-b border-gray-100">ថ្ងៃចុះឈ្មោះ</th>
+                                <th class="px-4 py-3 border-b border-gray-100 text-center">សកម្មភាព</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                `;
+
+                group.forEach((student, idx) => {
+                    const dateObj = new Date(student.date);
+                    const formattedDate = dateObj.toLocaleDateString('en-GB'); 
+                    
+                    // បង្ហាញតម្លៃដាច់ដោយឡែក
+                    let priceToShow = student.displayPrice !== null && student.displayPrice !== undefined 
+                                        ? '$' + student.displayPrice 
+                                        : (student.price ? '$' + student.price : '-');
+
+                    tableHTML += `
+                        <tr class="hover:bg-blue-50/40 transition duration-200">
+                            <td class="px-4 py-3.5 text-center text-gray-400 font-medium">${idx + 1}</td>
+                            <td class="px-4 py-3.5 font-bold text-gray-800">${student.name}</td>
+                            <td class="px-4 py-3.5 text-gray-600">
+                                <span class="px-2.5 py-1 rounded-md text-xs font-medium ${student.gender === 'ប្រុស' ? 'bg-blue-50 text-blue-600' : 'bg-pink-50 text-pink-600'}">${student.gender}</span>
+                            </td>
+                            <td class="px-4 py-3.5 text-emerald-600 font-bold">${priceToShow}</td>
+                            <td class="px-4 py-3.5 text-gray-500 text-sm">${formattedDate}</td>
+                            <td class="px-4 py-3.5 text-center">
+                                <div class="flex justify-center gap-2">
+                                    <button onclick="editStudent(${student.originalIndex})" class="text-blue-500 hover:text-white hover:bg-blue-500 p-2 rounded-lg transition-all border border-transparent hover:shadow-md" title="កែសម្រួលទិន្នន័យ">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                    </button>
+                                    <button onclick="requestDeleteStudent(${student.originalIndex})" class="text-red-500 hover:text-white hover:bg-red-500 p-2 rounded-lg transition-all border border-transparent hover:shadow-md" title="លុបទិន្នន័យ">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                });
+
+                tableHTML += `</tbody></table>`;
+                tableWrapper.innerHTML = tableHTML;
+                groupDiv.appendChild(tableWrapper);
+                
+                tablesContainer.appendChild(groupDiv);
+            }
+        }
+
+        // មុខងារទាញទិន្នន័យមកកែសម្រួល
+        function editStudent(index) {
+            editingIndex = index;
+            const student = students[index];
+
+            // បញ្ចូលទិន្នន័យទៅក្នុង Form វិញ
+            document.getElementById('studentName').value = student.name;
+            document.getElementById('gender').value = student.gender;
+            document.getElementById('enrollDate').value = student.date;
+
+            // សម្អាត Checkboxes ទាំងអស់សិន
+            document.querySelectorAll('.subject-checkbox').forEach(cb => {
+                cb.checked = false;
+                const priceInput = cb.closest('.bg-white').querySelector('.subject-price');
+                priceInput.value = '';
+                priceInput.disabled = true;
+            });
+
+            // ធីក Checkbox តាមមុខវិជ្ជាចាស់ដែលធ្លាប់បានរើស
+            if (student.subjects) {
+                student.subjects.forEach(subj => {
+                    const cb = document.querySelector(`.subject-checkbox[value="${subj.name}"]`);
+                    if (cb) {
+                        cb.checked = true;
+                        const priceInput = cb.closest('.bg-white').querySelector('.subject-price');
+                        priceInput.disabled = false;
+                        priceInput.value = subj.price;
+                    }
+                });
+            }
+            calculateTotal(); // គណនាតម្លៃសរុបឡើងវិញ
+
+            // ប្តូរ UI ដើម្បីបញ្ជាក់ថាកំពុង Edit
+            formTitle.innerHTML = `
+                <span class="bg-green-100 text-green-600 p-2 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                </span>
+                កែសម្រួលព័ត៌មានសិស្ស
+            `;
+            submitBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                រក្សាទុកការកែប្រែ
+            `;
+            submitBtn.classList.replace('from-blue-600', 'from-green-500');
+            submitBtn.classList.replace('to-indigo-600', 'to-emerald-600');
+            submitBtn.classList.replace('hover:from-blue-700', 'hover:from-green-600');
+            submitBtn.classList.replace('hover:to-indigo-700', 'hover:to-emerald-700');
+            submitBtn.classList.replace('shadow-[0_8px_20px_rgb(79,70,229,0.3)]', 'shadow-[0_8px_20px_rgb(16,185,129,0.3)]');
+            submitBtn.classList.replace('hover:shadow-[0_10px_25px_rgb(79,70,229,0.4)]', 'hover:shadow-[0_10px_25px_rgb(16,185,129,0.4)]');
+            cancelBtn.classList.remove('hidden');
+
+            // រំកិលអេក្រង់ទៅលើគេបំផុត ដើម្បីងាយស្រួលកែ
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // មុខងារបោះបង់ការកែសម្រួល
+        function cancelEdit() {
+            editingIndex = -1;
+            
+            // សម្អាត Form
+            document.getElementById('studentName').value = '';
+            document.getElementById('gender').value = 'ប្រុស';
+            document.getElementById('enrollDate').valueAsDate = new Date();
+            document.getElementById('price').value = '';
+
+            document.querySelectorAll('.subject-checkbox').forEach(cb => {
+                cb.checked = false;
+                const priceInput = cb.closest('.bg-white').querySelector('.subject-price');
+                priceInput.value = '';
+                priceInput.disabled = true;
+            });
+
+            // ប្តូរ UI ទៅទម្រង់ដើមវិញ (Input mode)
+            formTitle.innerHTML = `
+                <span class="bg-blue-100 text-blue-600 p-2 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                </span>
+                បញ្ចូលព័ត៌មានសិស្សថ្មី
+            `;
+            submitBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"></path></svg>
+                កត់ត្រាចូលប្រព័ន្ធ
+            `;
+            submitBtn.classList.replace('from-green-500', 'from-blue-600');
+            submitBtn.classList.replace('to-emerald-600', 'to-indigo-600');
+            submitBtn.classList.replace('hover:from-green-600', 'hover:from-blue-700');
+            submitBtn.classList.replace('hover:to-emerald-700', 'hover:to-indigo-700');
+            submitBtn.classList.replace('shadow-[0_8px_20px_rgb(16,185,129,0.3)]', 'shadow-[0_8px_20px_rgb(79,70,229,0.3)]');
+            submitBtn.classList.replace('hover:shadow-[0_10px_25px_rgb(16,185,129,0.4)]', 'hover:shadow-[0_10px_25px_rgb(79,70,229,0.4)]');
+            cancelBtn.classList.add('hidden');
+        }
+
+        // ចាប់យកព្រឹត្តិការណ៍ពេលចុច Submit
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // ការពារកុំអោយ Refresh ទំព័រ
+
+            // ប្រមូលទិន្នន័យពី Form
+            const name = document.getElementById('studentName').value.trim();
+            const gender = document.getElementById('gender').value;
+            const price = document.getElementById('price').value.trim();
+            const date = document.getElementById('enrollDate').value;
+
+            // ទាញយកមុខវិជ្ជាដែលបានជ្រើសរើស ព្រមទាំងតម្លៃរបស់វា
+            const subjectCheckboxes = document.querySelectorAll('.subject-checkbox:checked');
+            let selectedSubjects = [];
+            let subjectsList = [];
+            
+            subjectCheckboxes.forEach(cb => {
+                const priceInput = cb.closest('.bg-white').querySelector('.subject-price');
+                const subjPriceVal = parseFloat(priceInput.value) || 0;
+                const subjPriceStr = priceInput.value ? `$${priceInput.value}` : '$0';
+                
+                selectedSubjects.push(`${cb.value} (${subjPriceStr})`);
+                subjectsList.push({ name: cb.value, price: subjPriceVal });
+            });
+
+            // ផ្ទៀងផ្ទាត់ដោយប្រើ Custom Alert
+            if (!name || !date) {
+                showCustomAlert("សូមបញ្ចូលព័ត៌មានចាំបាច់អោយបានគ្រប់គ្រាន់!");
+                return;
+            }
+            if (selectedSubjects.length === 0) {
+                showCustomAlert("សូមជ្រើសរើសមុខវិជ្ជាយ៉ាងហោចណាស់មួយ!");
+                return;
+            }
+
+            const grade = selectedSubjects.join(' + ');
+
+            const newStudent = {
+                name: name,
+                gender: gender,
+                grade: grade,
+                subjects: subjectsList,
+                price: price,
+                date: date
+            };
+
+            // ឆែកមើលថាតើយើងកំពុង បញ្ចូលថ្មី ឬ កែប្រែទិន្នន័យចាស់
+            if (editingIndex === -1) {
+                students.push(newStudent); // បញ្ចូលថ្មី
+            } else {
+                students[editingIndex] = newStudent; // Update លើទិន្នន័យចាស់
+            }
+            
+            localStorage.setItem('registeredStudents', JSON.stringify(students));
+
+            // សម្អាត Form និងបិទទម្រង់ Edit
+            cancelEdit();
+
+            document.getElementById('studentName').focus();
+
+            // ធ្វើបច្ចុប្បន្នភាពតារាង
+            renderTable();
+        });
+
+        // មុខងារ Custom Modal (ជំនួសអោយ alert និង confirm របស់ Browser ដើម)
+        const modal = document.getElementById('customModal');
+        const modalContent = document.getElementById('modalContent');
+        const modalMessage = document.getElementById('modalMessage');
+        const modalButtons = document.getElementById('modalButtons');
+
+        function openModal(msg, isConfirm, onConfirmCallback) {
+            modalMessage.innerText = msg;
+            modalButtons.innerHTML = '';
+            
+            if (isConfirm) {
+                modalButtons.innerHTML = `
+                    <button id="modalCancelBtn" class="flex-1 px-4 py-2.5 bg-gray-100 text-gray-700 rounded-xl hover:bg-gray-200 transition-colors font-bold">បោះបង់</button>
+                    <button id="modalConfirmBtn" class="flex-1 px-4 py-2.5 bg-red-500 text-white rounded-xl hover:bg-red-600 transition-colors shadow-lg shadow-red-500/30 font-bold">យល់ព្រមលុប</button>
+                `;
+                document.getElementById('modalCancelBtn').onclick = closeModal;
+                document.getElementById('modalConfirmBtn').onclick = () => {
+                    closeModal();
+                    if (onConfirmCallback) onConfirmCallback();
+                };
+            } else {
+                modalButtons.innerHTML = `
+                    <button id="modalOkBtn" class="w-full px-5 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 transition-colors shadow-lg shadow-indigo-500/30 font-bold">យល់ព្រម</button>
+                `;
+                document.getElementById('modalOkBtn').onclick = closeModal;
+            }
+
+            modal.classList.remove('hidden');
+            // Timeout តូចមួយដើម្បីអោយ Transition ដើរ
+            setTimeout(() => {
+                modalContent.classList.remove('scale-95', 'opacity-0');
+                modalContent.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            modalContent.classList.remove('scale-100', 'opacity-100');
+            modalContent.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200); 
+        }
+
+        function showCustomAlert(msg) {
+            openModal(msg, false);
+        }
+        
+        function showCustomConfirm(msg, callback) {
+            openModal(msg, true, callback);
+        }
+
+        // មុខងារសម្រាប់លុបទិន្នន័យសិស្សម្នាក់ (ហៅកាត់តាម Custom Modal)
+        function requestDeleteStudent(index) {
+            showCustomConfirm("តើអ្នកពិតជាចង់លុបទិន្នន័យសិស្សនេះមែនទេ?", () => {
+                students.splice(index, 1);
+                localStorage.setItem('registeredStudents', JSON.stringify(students));
+                // បើសិនជាកំពុង Edit ទិន្នន័យហ្នឹង ហើយចុចលុប ត្រូវលុប form ចោលដែរ
+                if (editingIndex === index) {
+                    cancelEdit();
+                }
+                renderTable();
+            });
+        }
+
+        // មុខងារថ្មីសម្រាប់លុបទិន្នន័យទាំងអស់ (ហៅកាត់តាម Custom Modal)
+        function requestDeleteAllData() {
+            if (students.length === 0) {
+                showCustomAlert("មិនទាន់មានទិន្នន័យសម្រាប់លុបទេ!");
+                return;
+            }
+            
+            const warningMsg = "តើអ្នកពិតជាចង់លុបទិន្នន័យសិស្សទាំងអស់មែនទេ?\nការលុបនេះនឹងសម្អាតទិន្នន័យទាំងអស់ ហើយមិនអាចទាញយកមកវិញបានឡើយ!";
+            showCustomConfirm(warningMsg, () => {
+                // សម្អាត Array
+                students = [];
+                // សម្អាត Local Storage
+                localStorage.removeItem('registeredStudents');
+                
+                // បិទការកែសម្រួលបើសិនកំពុងបើក
+                cancelEdit();
+                
+                // Update តារាង
+                renderTable();
+            });
+        }
+
+        // បង្ហាញទិន្នន័យលើកដំបូងពេលបើកកម្មវិធី
+        renderTable();
+
+    </script>
+</body>
+</html>
